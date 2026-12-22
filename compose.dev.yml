@@ -1,0 +1,20 @@
+# Hot reload on both sides. Run: make dev, then open http://localhost:5173
+services:
+  api:
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000",
+              "--reload", "--reload-dir", "app", "--timeout-graceful-shutdown", "1"]
+    volumes: ["./backend/app:/srv/app:ro"]
+
+  web:
+    image: node:24.24.0-alpine
+    build: !reset null
+    working_dir: /src
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx vite --host 0.0.0.0"]
+    ports: !override ["127.0.0.1:5173:5173"]
+    environment: { API_URL: "http://api:8000" }
+    read_only: false
+    tmpfs: !reset []
+    volumes: ["./frontend:/src", "web_modules:/src/node_modules"]
+
+volumes:
+  web_modules:

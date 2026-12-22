@@ -1,0 +1,1618 @@
+{
+ "at": "2026-12-22T20:15:39+00:00",
+ "mode": "test",
+ "models": [
+  "stand-in"
+ ],
+ "cost": "0",
+ "seconds": 5.6,
+ "events": [
+  {
+   "seq": 1,
+   "type": "run.started",
+   "payload": {
+    "steps": [
+     "read_invoice",
+     "ingest_github",
+     "release_check",
+     "match_work",
+     "classify",
+     "blind_check",
+     "reconcile",
+     "contractor_review",
+     "allocate",
+     "tax_calc",
+     "write_summary"
+    ],
+    "mode": "test"
+   },
+   "at": "2026-12-22T20:15:33.518+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "step.started",
+   "payload": {
+    "step": "read_invoice"
+   },
+   "at": "2026-12-22T20:15:33.519+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "step.done",
+   "payload": {
+    "step": "read_invoice",
+    "note": "1 lines"
+   },
+   "at": "2026-12-22T20:15:33.520+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "step.started",
+   "payload": {
+    "step": "ingest_github"
+   },
+   "at": "2026-12-22T20:15:33.520+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "step.done",
+   "payload": {
+    "step": "ingest_github",
+    "note": "8 pull requests"
+   },
+   "at": "2026-12-22T20:15:33.521+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "step.started",
+   "payload": {
+    "step": "release_check"
+   },
+   "at": "2026-12-22T20:15:33.521+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "step.done",
+   "payload": {
+    "step": "release_check",
+    "note": "8 release checks"
+   },
+   "at": "2026-12-22T20:15:33.793+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "step.started",
+   "payload": {
+    "step": "match_work"
+   },
+   "at": "2026-12-22T20:15:33.793+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "step.done",
+   "payload": {
+    "step": "match_work",
+    "note": "11 work items",
+    "entries": [
+     {
+      "id": "T1",
+      "hours": "10",
+      "item_ids": [
+       "PR-41"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T2",
+      "hours": "8",
+      "item_ids": [
+       "PR-41"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T3",
+      "hours": "9",
+      "item_ids": [
+       "PR-42"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T4",
+      "hours": "14",
+      "item_ids": [
+       "PR-43"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T5",
+      "hours": "6",
+      "item_ids": [
+       "PR-44"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T6",
+      "hours": "6",
+      "item_ids": [
+       "T6"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T7",
+      "hours": "5",
+      "item_ids": [
+       "T7"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T8",
+      "hours": "11",
+      "item_ids": [
+       "PR-45"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T9",
+      "hours": "12",
+      "item_ids": [
+       "PR-46"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T10",
+      "hours": "12",
+      "item_ids": [
+       "PR-47"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T11",
+      "hours": "4",
+      "item_ids": [
+       "PR-48"
+      ],
+      "worked_in_us": false
+     },
+     {
+      "id": "T12",
+      "hours": "3",
+      "item_ids": [
+       "T12"
+      ],
+      "worked_in_us": false
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-41",
+      "title": "Add gift cards to checkout",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-42",
+      "title": "Fix sales tax rounding on large orders",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-43",
+      "title": "Add CSV export for orders",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-44",
+      "title": "Fix gift card balance going below zero",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-45",
+      "title": "Fix duplicate order emails",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-46",
+      "title": "Fix slow product search",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-47",
+      "title": "Fix address form and add saved addresses",
+      "kind": "pr"
+     },
+     {
+      "id": "PR-48",
+      "title": "Fix crash when the cart is empty",
+      "kind": "pr"
+     },
+     {
+      "id": "T6",
+      "title": "Planning and wireframes for the returns flow",
+      "kind": "time_entry"
+     },
+     {
+      "id": "T7",
+      "title": "Support calls with the store team",
+      "kind": "time_entry"
+     },
+     {
+      "id": "T12",
+      "title": "Training for the new store manager",
+      "kind": "time_entry"
+     }
+    ]
+   },
+   "at": "2026-12-22T20:15:33.794+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "step.started",
+   "payload": {
+    "step": "classify"
+   },
+   "at": "2026-12-22T20:15:33.794+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-41",
+    "title": "Add gift cards to checkout"
+   },
+   "at": "2026-12-22T20:15:33.794+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-42",
+    "title": "Fix sales tax rounding on large orders"
+   },
+   "at": "2026-12-22T20:15:33.794+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-43",
+    "title": "Add CSV export for orders"
+   },
+   "at": "2026-12-22T20:15:33.795+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-44",
+    "title": "Fix gift card balance going below zero"
+   },
+   "at": "2026-12-22T20:15:33.795+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-45",
+    "title": "Fix duplicate order emails"
+   },
+   "at": "2026-12-22T20:15:33.795+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-43",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "It adds something the software couldn't do.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:34.641+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-46",
+    "title": "Fix slow product search"
+   },
+   "at": "2026-12-22T20:15:34.642+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-44",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "The broken code had not been released yet.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:34.674+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-47",
+    "title": "Fix address form and add saved addresses"
+   },
+   "at": "2026-12-22T20:15:34.675+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-41",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "It adds something the software couldn't do.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:34.830+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "item.started",
+   "payload": {
+    "item_id": "PR-48",
+    "title": "Fix crash when the cart is empty"
+   },
+   "at": "2026-12-22T20:15:34.831+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "item.started",
+   "payload": {
+    "item_id": "T6",
+    "title": "Planning and wireframes for the returns flow"
+   },
+   "at": "2026-12-22T20:15:34.891+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "item.started",
+   "payload": {
+    "item_id": "T7",
+    "title": "Support calls with the store team"
+   },
+   "at": "2026-12-22T20:15:34.950+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-47",
+    "bucket": "unclear",
+    "decided_by": "nobody",
+    "reason": "It fixes a defect and adds a feature.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:35.914+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "item.started",
+   "payload": {
+    "item_id": "T12",
+    "title": "Training for the new store manager"
+   },
+   "at": "2026-12-22T20:15:35.915+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "item.done",
+   "payload": {
+    "item_id": "T6",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "Planning and design come before release.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:35.951+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "step.done",
+   "payload": {
+    "step": "classify",
+    "note": "11 items classified"
+   },
+   "at": "2026-12-22T20:15:37.443+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "step.started",
+   "payload": {
+    "step": "blind_check"
+   },
+   "at": "2026-12-22T20:15:37.444+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-45",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:38.180+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-42",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:38.383+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "item.disagreed",
+   "payload": {
+    "item_id": "PR-46"
+   },
+   "at": "2026-12-22T20:15:38.395+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-46",
+    "bucket": "unclear",
+    "decided_by": "nobody",
+    "reason": "The two checks disagree.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:38.395+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "item.done",
+   "payload": {
+    "item_id": "T12",
+    "bucket": "other",
+    "decided_by": "agreement",
+    "reason": "This is support or training, not development.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:38.822+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "item.done",
+   "payload": {
+    "item_id": "T7",
+    "bucket": "other",
+    "decided_by": "agreement",
+    "reason": "This is support or training, not development.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:39.045+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "item.done",
+   "payload": {
+    "item_id": "PR-48",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "cost": "0"
+   },
+   "at": "2026-12-22T20:15:39.080+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "step.done",
+   "payload": {
+    "step": "blind_check",
+    "note": "6 items checked twice"
+   },
+   "at": "2026-12-22T20:15:39.081+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "step.started",
+   "payload": {
+    "step": "reconcile"
+   },
+   "at": "2026-12-22T20:15:39.081+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "question.added",
+   "payload": {
+    "question_id": "bucket:PR-46",
+    "text": "Our two checks disagree about \u201cFix slow product search\u201d. What kind of work was it?"
+   },
+   "at": "2026-12-22T20:15:39.084+00:00"
+  },
+  {
+   "seq": 39,
+   "type": "question.added",
+   "payload": {
+    "question_id": "hours:T10",
+    "text": "How did the 12 hours on \u201cAddress form\u201d split?"
+   },
+   "at": "2026-12-22T20:15:39.085+00:00"
+  },
+  {
+   "seq": 40,
+   "type": "step.done",
+   "payload": {
+    "step": "reconcile",
+    "note": "2 questions"
+   },
+   "at": "2026-12-22T20:15:39.086+00:00"
+  },
+  {
+   "seq": 41,
+   "type": "run.paused",
+   "payload": {
+    "questions": 2
+   },
+   "at": "2026-12-22T20:15:39.110+00:00"
+  },
+  {
+   "seq": 42,
+   "type": "step.started",
+   "payload": {
+    "step": "contractor_review"
+   },
+   "at": "2026-12-22T20:15:39.181+00:00"
+  },
+  {
+   "seq": 43,
+   "type": "step.done",
+   "payload": {
+    "step": "contractor_review",
+    "note": "2 answers"
+   },
+   "at": "2026-12-22T20:15:39.181+00:00"
+  },
+  {
+   "seq": 44,
+   "type": "step.started",
+   "payload": {
+    "step": "allocate"
+   },
+   "at": "2026-12-22T20:15:39.182+00:00"
+  },
+  {
+   "seq": 45,
+   "type": "step.done",
+   "payload": {
+    "step": "allocate",
+    "note": "13 parts"
+   },
+   "at": "2026-12-22T20:15:39.183+00:00"
+  },
+  {
+   "seq": 46,
+   "type": "step.started",
+   "payload": {
+    "step": "tax_calc"
+   },
+   "at": "2026-12-22T20:15:39.183+00:00"
+  },
+  {
+   "seq": 47,
+   "type": "step.done",
+   "payload": {
+    "step": "tax_calc",
+    "note": "tax worked out"
+   },
+   "at": "2026-12-22T20:15:39.184+00:00"
+  },
+  {
+   "seq": 48,
+   "type": "step.started",
+   "payload": {
+    "step": "write_summary"
+   },
+   "at": "2026-12-22T20:15:39.184+00:00"
+  },
+  {
+   "seq": 49,
+   "type": "step.done",
+   "payload": {
+    "step": "write_summary",
+    "note": "done"
+   },
+   "at": "2026-12-22T20:15:39.186+00:00"
+  },
+  {
+   "seq": 50,
+   "type": "run.done",
+   "payload": {},
+   "at": "2026-12-22T20:15:39.190+00:00"
+  }
+ ],
+ "view": {
+  "id": "recorded",
+  "status": "done",
+  "mode": "test",
+  "is_sample": true,
+  "client": "Harbor Shop Inc. (sample)",
+  "number": "2026-11",
+  "amount": "8000.00",
+  "totals": {
+   "new_software": "5120.00",
+   "maintenance": "2240.00",
+   "other": "640.00",
+   "needs_review": "0.00",
+   "us_work": "0.00"
+  },
+  "updated_at": "2026-12-22T20:15:39.189+00:00",
+  "period": [
+   "2026-11-01",
+   "2026-11-30"
+  ],
+  "repo": "sample/harbor-shop",
+  "work_country": "India",
+  "invoice": {
+   "number": "2026-11",
+   "client": "Harbor Shop Inc. (sample)",
+   "lines": [
+    {
+     "id": "L1",
+     "description": "Development",
+     "hours": "100",
+     "rate": "80.00",
+     "amount": "8000.00",
+     "source_text": "Development, 100, 80.00, 8000.00"
+    }
+   ],
+   "total": "8000.00"
+  },
+  "entries": [
+   {
+    "id": "T1",
+    "date": "2026-11-02",
+    "hours": "10",
+    "description": "Gift cards at checkout",
+    "refs": [
+     "#41"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T2",
+    "date": "2026-11-03",
+    "hours": "8",
+    "description": "Gift cards at checkout",
+    "refs": [
+     "#41"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T3",
+    "date": "2026-11-05",
+    "hours": "9",
+    "description": "Sales tax rounding",
+    "refs": [
+     "#42"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T4",
+    "date": "2026-11-09",
+    "hours": "14",
+    "description": "Orders export for the accountant",
+    "refs": [
+     "#43"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T5",
+    "date": "2026-11-11",
+    "hours": "6",
+    "description": "Gift card balance",
+    "refs": [
+     "#44"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T6",
+    "date": "2026-11-13",
+    "hours": "6",
+    "description": "Planning and wireframes for the returns flow",
+    "refs": [],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T7",
+    "date": "2026-11-16",
+    "hours": "5",
+    "description": "Support calls with the store team",
+    "refs": [],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T8",
+    "date": "2026-11-18",
+    "hours": "11",
+    "description": "Duplicate order emails",
+    "refs": [
+     "#45"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T9",
+    "date": "2026-11-20",
+    "hours": "12",
+    "description": "Product search",
+    "refs": [
+     "#46"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T10",
+    "date": "2026-11-24",
+    "hours": "12",
+    "description": "Address form",
+    "refs": [
+     "#47"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T11",
+    "date": "2026-11-25",
+    "hours": "4",
+    "description": "Empty cart crash",
+    "refs": [
+     "#48"
+    ],
+    "worked_in_us": false,
+    "line_id": null
+   },
+   {
+    "id": "T12",
+    "date": "2026-11-26",
+    "hours": "3",
+    "description": "Training for the new store manager",
+    "refs": [],
+    "worked_in_us": false,
+    "line_id": null
+   }
+  ],
+  "items": [
+   {
+    "id": "PR-41",
+    "kind": "pr",
+    "title": "Add gift cards to checkout",
+    "body": "Customers can now buy a gift card and pay with it at checkout.\n\nA card has a code and a balance. The balance goes down each time it is used.",
+    "url": "",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "It adds something the software couldn't do.",
+    "rule_id": "R1",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "unknown",
+     "reason": "The fix changed no existing source lines, so there is nothing to trace.",
+     "proof": []
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-41",
+     "bucket": "new_software",
+     "rule_id": "R1",
+     "reason": "It adds something the software couldn't do.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Add gift cards to checkout",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Customers can now buy a gift card and pay with it at checkout.",
+       "after": "\n\nA card has a code and a balance. The balance goes down each time it is used."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": null
+   },
+   {
+    "id": "PR-42",
+    "kind": "pr",
+    "title": "Fix sales tax rounding on large orders",
+    "body": "Sales tax was rounded to whole dollars, so large orders were off by up to 50 cents.\n\nIt now rounds to the cent. Nothing else changes.",
+    "url": "",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "rule_id": "R3",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "released",
+     "reason": "All the code this change touched was already released.",
+     "proof": [
+      {
+       "commit": "5466122260409b10ec2c319688aede800ec2d4ad",
+       "date": "2026-09-14T10:00:00Z",
+       "released_in": [
+        "v1.4.0"
+       ]
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-42",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix sales tax rounding on large orders",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Sales tax was rounded to whole dollars, so large orders were off by up to 50 cents.",
+       "after": "\n\nIt now rounds to the cent. Nothing else changes."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "PR-42",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix sales tax rounding on large orders",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Sales tax was rounded to whole dollars, so large orders were off by up to 50 cents.",
+       "after": "\n\nIt now rounds to the cent. Nothing else changes."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   },
+   {
+    "id": "PR-43",
+    "kind": "pr",
+    "title": "Add CSV export for orders",
+    "body": "The accountant can download all orders for a month as a CSV file.\n\nColumns: number, date, total and tax.",
+    "url": "",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "It adds something the software couldn't do.",
+    "rule_id": "R1",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "unknown",
+     "reason": "The fix changed no existing source lines, so there is nothing to trace.",
+     "proof": []
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-43",
+     "bucket": "new_software",
+     "rule_id": "R1",
+     "reason": "It adds something the software couldn't do.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Add CSV export for orders",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "The accountant can download all orders for a month as a CSV file.",
+       "after": "\n\nColumns: number, date, total and tax."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": null
+   },
+   {
+    "id": "PR-44",
+    "kind": "pr",
+    "title": "Fix gift card balance going below zero",
+    "body": "A card could be used for more than its balance. Found while testing before the release.",
+    "url": "",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "The broken code had not been released yet.",
+    "rule_id": "R8",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "not_released",
+     "reason": "None of the code this change touched had been released.",
+     "proof": [
+      {
+       "commit": "0d9deedd6ea2814ebf30f26e77edb4131aacd524",
+       "date": "2026-11-03T10:00:00Z",
+       "released_in": []
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-44",
+     "bucket": "new_software",
+     "rule_id": "R8",
+     "reason": "The broken code had not been released yet.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix gift card balance going below zero",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "A card could be used for more than its balance. Found while testing before the release.",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": null
+   },
+   {
+    "id": "PR-45",
+    "kind": "pr",
+    "title": "Fix duplicate order emails",
+    "body": "Refreshing the confirmation page sent the order email again. Each order now sends one.",
+    "url": "",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "rule_id": "R3",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "released",
+     "reason": "All the code this change touched was already released.",
+     "proof": [
+      {
+       "commit": "5466122260409b10ec2c319688aede800ec2d4ad",
+       "date": "2026-09-14T10:00:00Z",
+       "released_in": [
+        "v1.4.0",
+        "v1.5.0"
+       ]
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-45",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix duplicate order emails",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Refreshing the confirmation page sent the order email again. Each order now sends one.",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "PR-45",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix duplicate order emails",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Refreshing the confirmation page sent the order email again. Each order now sends one.",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   },
+   {
+    "id": "PR-46",
+    "kind": "pr",
+    "title": "Fix slow product search",
+    "body": "Search read every product on every request. It now uses an index, so results come back\nabout 40 times faster on the full catalogue.",
+    "url": "",
+    "bucket": "new_software",
+    "decided_by": "contractor",
+    "reason": "The two checks disagree.",
+    "rule_id": null,
+    "disagreed": true,
+    "mixed": false,
+    "release": {
+     "state": "released",
+     "reason": "All the code this change touched was already released.",
+     "proof": [
+      {
+       "commit": "5466122260409b10ec2c319688aede800ec2d4ad",
+       "date": "2026-09-14T10:00:00Z",
+       "released_in": [
+        "v1.4.0",
+        "v1.5.0"
+       ]
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-46",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix slow product search",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Search read every product on every request. It now uses an index, so results come back",
+       "after": "\nabout 40 times faster on the full catalogue."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "PR-46",
+     "bucket": "new_software",
+     "rule_id": "R4",
+     "reason": "It makes the software materially faster.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix slow product search",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Search read every product on every request. It now uses an index, so results come back",
+       "after": "\nabout 40 times faster on the full catalogue."
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   },
+   {
+    "id": "PR-47",
+    "kind": "pr",
+    "title": "Fix address form and add saved addresses",
+    "body": "Nine-digit ZIP codes like 04101-2233 were refused. They now work.\n\nCustomers can also save an address and pick it next time.",
+    "url": "",
+    "bucket": "unclear",
+    "decided_by": "nobody",
+    "reason": "It fixes a defect and adds a feature.",
+    "rule_id": "R7",
+    "disagreed": false,
+    "mixed": true,
+    "release": {
+     "state": "released",
+     "reason": "All the code this change touched was already released.",
+     "proof": [
+      {
+       "commit": "5466122260409b10ec2c319688aede800ec2d4ad",
+       "date": "2026-09-14T10:00:00Z",
+       "released_in": [
+        "v1.4.0",
+        "v1.5.0"
+       ]
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-47",
+     "bucket": "unclear",
+     "rule_id": "R7",
+     "reason": "It fixes a defect and adds a feature.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix address form and add saved addresses",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Nine-digit ZIP codes like 04101-2233 were refused. They now work.",
+       "after": "\n\nCustomers can also save an address and pick it next time."
+      }
+     ],
+     "confidence": "high",
+     "question": "How did the hours split between the fix and the new feature?",
+     "mixed": true
+    },
+    "checker": null
+   },
+   {
+    "id": "PR-48",
+    "kind": "pr",
+    "title": "Fix crash when the cart is empty",
+    "body": "Opening checkout with an empty cart crashed the page. It now shows the empty cart.",
+    "url": "",
+    "bucket": "maintenance",
+    "decided_by": "agreement",
+    "reason": "It corrects a defect and adds nothing new.",
+    "rule_id": "R3",
+    "disagreed": false,
+    "mixed": false,
+    "release": {
+     "state": "released",
+     "reason": "All the code this change touched was already released.",
+     "proof": [
+      {
+       "commit": "5466122260409b10ec2c319688aede800ec2d4ad",
+       "date": "2026-09-14T10:00:00Z",
+       "released_in": [
+        "v1.4.0",
+        "v1.5.0"
+       ]
+      }
+     ]
+    },
+    "statement_only": false,
+    "classifier": {
+     "item_id": "PR-48",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix crash when the cart is empty",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Opening checkout with an empty cart crashed the page. It now shows the empty cart.",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "PR-48",
+     "bucket": "maintenance",
+     "rule_id": "R3",
+     "reason": "It corrects a defect and adds nothing new.",
+     "evidence": [
+      {
+       "source": "title",
+       "before": "",
+       "quote": "Fix crash when the cart is empty",
+       "after": ""
+      },
+      {
+       "source": "body",
+       "before": "",
+       "quote": "Opening checkout with an empty cart crashed the page. It now shows the empty cart.",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   },
+   {
+    "id": "T6",
+    "kind": "time_entry",
+    "title": "Planning and wireframes for the returns flow",
+    "body": "",
+    "url": "",
+    "bucket": "new_software",
+    "decided_by": "agent",
+    "reason": "Planning and design come before release.",
+    "rule_id": "R1",
+    "disagreed": false,
+    "mixed": false,
+    "release": null,
+    "statement_only": true,
+    "classifier": {
+     "item_id": "T6",
+     "bucket": "new_software",
+     "rule_id": "R1",
+     "reason": "Planning and design come before release.",
+     "evidence": [
+      {
+       "source": "time_entry",
+       "before": "",
+       "quote": "Planning and wireframes for the returns flow",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": null
+   },
+   {
+    "id": "T7",
+    "kind": "time_entry",
+    "title": "Support calls with the store team",
+    "body": "",
+    "url": "",
+    "bucket": "other",
+    "decided_by": "agreement",
+    "reason": "This is support or training, not development.",
+    "rule_id": "R5",
+    "disagreed": false,
+    "mixed": false,
+    "release": null,
+    "statement_only": true,
+    "classifier": {
+     "item_id": "T7",
+     "bucket": "other",
+     "rule_id": "R5",
+     "reason": "This is support or training, not development.",
+     "evidence": [
+      {
+       "source": "time_entry",
+       "before": "",
+       "quote": "Support calls with the store team",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "T7",
+     "bucket": "other",
+     "rule_id": "R5",
+     "reason": "This is support or training, not development.",
+     "evidence": [
+      {
+       "source": "time_entry",
+       "before": "",
+       "quote": "Support calls with the store team",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   },
+   {
+    "id": "T12",
+    "kind": "time_entry",
+    "title": "Training for the new store manager",
+    "body": "",
+    "url": "",
+    "bucket": "other",
+    "decided_by": "agreement",
+    "reason": "This is support or training, not development.",
+    "rule_id": "R5",
+    "disagreed": false,
+    "mixed": false,
+    "release": null,
+    "statement_only": true,
+    "classifier": {
+     "item_id": "T12",
+     "bucket": "other",
+     "rule_id": "R5",
+     "reason": "This is support or training, not development.",
+     "evidence": [
+      {
+       "source": "time_entry",
+       "before": "",
+       "quote": "Training for the new store manager",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    },
+    "checker": {
+     "item_id": "T12",
+     "bucket": "other",
+     "rule_id": "R5",
+     "reason": "This is support or training, not development.",
+     "evidence": [
+      {
+       "source": "time_entry",
+       "before": "",
+       "quote": "Training for the new store manager",
+       "after": ""
+      }
+     ],
+     "confidence": "high",
+     "question": null,
+     "mixed": false
+    }
+   }
+  ],
+  "result": {
+   "lines": [
+    {
+     "id": "L1",
+     "description": "Development",
+     "hours": "100",
+     "rate": "80.00",
+     "amount": "8000.00",
+     "source_text": "Development, 100, 80.00, 8000.00",
+     "parts": [
+      {
+       "line_id": "L1",
+       "entry_id": "T1",
+       "item_ids": [
+        "PR-41"
+       ],
+       "bucket": "new_software",
+       "hours": "10",
+       "amount": "800.00",
+       "id": "L1.1"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T2",
+       "item_ids": [
+        "PR-41"
+       ],
+       "bucket": "new_software",
+       "hours": "8",
+       "amount": "640.00",
+       "id": "L1.2"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T3",
+       "item_ids": [
+        "PR-42"
+       ],
+       "bucket": "maintenance",
+       "hours": "9",
+       "amount": "720.00",
+       "id": "L1.3"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T4",
+       "item_ids": [
+        "PR-43"
+       ],
+       "bucket": "new_software",
+       "hours": "14",
+       "amount": "1120.00",
+       "id": "L1.4"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T5",
+       "item_ids": [
+        "PR-44"
+       ],
+       "bucket": "new_software",
+       "hours": "6",
+       "amount": "480.00",
+       "id": "L1.5"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T6",
+       "item_ids": [
+        "T6"
+       ],
+       "bucket": "new_software",
+       "hours": "6",
+       "amount": "480.00",
+       "id": "L1.6"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T7",
+       "item_ids": [
+        "T7"
+       ],
+       "bucket": "other",
+       "hours": "5",
+       "amount": "400.00",
+       "id": "L1.7"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T8",
+       "item_ids": [
+        "PR-45"
+       ],
+       "bucket": "maintenance",
+       "hours": "11",
+       "amount": "880.00",
+       "id": "L1.8"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T9",
+       "item_ids": [
+        "PR-46"
+       ],
+       "bucket": "new_software",
+       "hours": "12",
+       "amount": "960.00",
+       "id": "L1.9"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T10",
+       "item_ids": [
+        "PR-47"
+       ],
+       "bucket": "new_software",
+       "hours": "8",
+       "amount": "640.00",
+       "id": "L1.10"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T10",
+       "item_ids": [
+        "PR-47"
+       ],
+       "bucket": "maintenance",
+       "hours": "4",
+       "amount": "320.00",
+       "id": "L1.11"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T11",
+       "item_ids": [
+        "PR-48"
+       ],
+       "bucket": "maintenance",
+       "hours": "4",
+       "amount": "320.00",
+       "id": "L1.12"
+      },
+      {
+       "line_id": "L1",
+       "entry_id": "T12",
+       "item_ids": [
+        "T12"
+       ],
+       "bucket": "other",
+       "hours": "3",
+       "amount": "240.00",
+       "id": "L1.13"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "new_software": "5120.00",
+    "maintenance": "2240.00",
+    "other": "640.00",
+    "needs_review": "0.00",
+    "us_work": "0.00"
+   },
+   "tax": {
+    "deduction_split": "3050.67",
+    "deduction_all_new": "266.67",
+    "difference": "2784.00",
+    "tax_effect": "584.64"
+   },
+   "tax_rate": "0.21",
+   "rules_used": [
+    "R1",
+    "R3",
+    "R5",
+    "R8"
+   ],
+   "assumptions": [
+    "The work was done outside the US, in India, except where marked.",
+    "The client pays the invoice in the same full calendar tax year.",
+    "The client uses the software in its own business, so it counts as released when the client puts it into service.",
+    "Releases were read from the repo's version tags.",
+    "Fixes to features that weren't released yet count as new software. This is our cautious reading.",
+    "The contractor settled 2 questions that our checks couldn't.",
+    "Work without a pull request rests on the contractor's statement only."
+   ],
+   "open_points": [],
+   "summary": {
+    "text": "This invoice from 2026-11-01 to 2026-11-30 totals $8,000.00.\n\nNew software: $5,120.00, spread over 15 years. Maintenance: $2,240.00. Other work: $640.00. Still needs review: $0.00.\n\nFirst-year deduction with this split: $3,050.67. Treating the whole invoice as new software: $266.67.\n\nAt a 21% tax rate, the difference changes this year's tax by $584.64. This is mostly timing, and it only helps this year if the client has taxable income.\n\nNot tax advice. Confirm with a US CPA.",
+    "by": "agent"
+   }
+  },
+  "messages": []
+ }
+}

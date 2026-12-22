@@ -1,0 +1,76 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# No secrets here. The agents are stand-ins or recorded answers, so a run costs nothing.
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: cp .env.example .env
+      # Lint, format, tests, and the eval scored again from recorded answers.
+      - run: make test
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  monitoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the Prometheus settings and test every alert
+        run: |
+          promtool() { docker run --rm -v "$PWD/monitoring:/etc/prometheus:ro" -w /etc/prometheus --entrypoint promtool prom/prometheus:v3.17.0 "$@"; }
+          promtool check config prometheus.yml
+          promtool check rules alerts.yml
+          promtool test rules alerts_test.yml
+      - name: The dashboard file matches its script
+        run: python3 monitoring/make_dashboard.py && git diff --exit-code monitoring
+
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: cp .env.example .env
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: frontend
+      # Builds both images, starts the stack, runs the sample case and the browser tests.
+      - run: make check
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-test-results
+          path: frontend/test-results

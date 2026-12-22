@@ -1,0 +1,4 @@
+apiVersion: 1
+providers:
+  - name: split174
+    options: { path: /etc/grafana/dashboards }

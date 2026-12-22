@@ -1,0 +1,67 @@
+# Run: promtool test rules alerts_test.yml. Each alert fires when it should and stays quiet when not.
+rule_files: [alerts.yml]
+evaluation_interval: 10s
+tests:
+  - name: API down fires after a minute
+    interval: 10s
+    input_series: [{ series: 'up{job="split174"}', values: "1x5 0x20" }]
+    promql_expr_test:
+      - { expr: 'count(ALERTS{alertname="API down",alertstate="firing"})', eval_time: 1m30s, exp_samples: [] }
+      - { expr: 'count(ALERTS{alertname="API down",alertstate="firing"})', eval_time: 2m20s, exp_samples: [{ labels: "{}", value: 1 }] }
+
+  - name: One failure in ten is fine, two are not
+    interval: 1m
+    input_series:
+      - { series: 'split174_failures_total{cause="github",mode="live"}', values: "0 1x20 2x30" }
+      - { series: 'split174_runs_total{status="failed",mode="live"}', values: "0 1x20 2x30" }
+      - { series: 'split174_runs_total{status="done",mode="live"}', values: "0 9x50" }
+    promql_expr_test:
+      - { expr: 'count(ALERTS{alertname="Runs failing"})', eval_time: 15m, exp_samples: [] }
+      - { expr: 'count(ALERTS{alertname="Runs failing"})', eval_time: 40m, exp_samples: [{ labels: "{}", value: 1 }] }
+
+  - name: Four failures are too few to judge
+    interval: 1m
+    input_series:
+      - { series: 'split174_failures_total{cause="github",mode="live"}', values: "0 4x50" }
+      - { series: 'split174_runs_total{status="failed",mode="live"}', values: "0 4x50" }
+    promql_expr_test: [{ expr: 'count(ALERTS{alertname="Runs failing"})', eval_time: 50m, exp_samples: [] }]
+
+  - name: Wrong files from users are not a failing service
+    interval: 1m
+    input_series:
+      - { series: 'split174_failures_total{cause="bad_input",mode="live"}', values: "0 9x50" }
+      - { series: 'split174_failures_total{cause="github",mode="live"}', values: "0x50" }
+      - { series: 'split174_runs_total{status="failed",mode="live"}', values: "0 9x50" }
+    promql_expr_test: [{ expr: 'count(ALERTS{alertname="Runs failing"})', eval_time: 50m, exp_samples: [] }]
+
+  - name: Queue stuck
+    interval: 10s
+    input_series:
+      - { series: split174_queue_depth, values: "3x30" }
+      - { series: split174_runs_active, values: "2x5 0x25" }
+    promql_expr_test:
+      - { expr: 'count(ALERTS{alertname="Queue stuck",alertstate="firing"})', eval_time: 2m, exp_samples: [] }
+      - { expr: 'count(ALERTS{alertname="Queue stuck",alertstate="firing"})', eval_time: 4m, exp_samples: [{ labels: "{}", value: 1 }] }
+
+  - name: Cost too high, two dollars an invoice against a budget of one
+    interval: 1m
+    input_series:
+      - { series: 'split174_cost_usd_total{agent="classifier",mode="live"}', values: "0 4x50" }
+      - { series: 'split174_runs_total{status="done",mode="live"}', values: "0 2x50" }
+      - { series: split174_cost_budget_usd, values: "1x50" }
+    promql_expr_test: [{ expr: 'count(ALERTS{alertname="Cost too high"})', eval_time: 30m, exp_samples: [{ labels: "{}", value: 1 }] }]
+
+  - name: Cost inside the budget
+    interval: 1m
+    input_series:
+      - { series: 'split174_cost_usd_total{agent="classifier",mode="live"}', values: "0 1x50" }
+      - { series: 'split174_runs_total{status="done",mode="live"}', values: "0 2x50" }
+      - { series: split174_cost_budget_usd, values: "1x50" }
+    promql_expr_test: [{ expr: 'count(ALERTS{alertname="Cost too high"})', eval_time: 30m, exp_samples: [] }]
+
+  - name: Bad quotes, more than three
+    interval: 1m
+    input_series: [{ series: 'split174_quotes_rejected_total{mode="live"}', values: "0 3x20 6x30" }]
+    promql_expr_test:
+      - { expr: 'count(ALERTS{alertname="Bad quotes"})', eval_time: 15m, exp_samples: [] }
+      - { expr: 'count(ALERTS{alertname="Bad quotes"})', eval_time: 40m, exp_samples: [{ labels: "{}", value: 1 }] }

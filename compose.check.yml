@@ -1,0 +1,9 @@
+# A throwaway copy of the stack for checks. It never sees the keys in .env.
+services:
+  api:
+    env_file: !reset []
+    environment:
+      APP_MODE: test
+      AGNO_TELEMETRY: "false"
+      STANDIN_SECONDS: ${STANDIN_SECONDS:-1.2}
+      FAULT: ${FAULT:-}

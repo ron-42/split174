@@ -1,0 +1,1189 @@
+{
+ "uid": "split174",
+ "title": "Split174",
+ "schemaVersion": 41,
+ "refresh": "10s",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "mode",
+    "label": "Runs",
+    "type": "custom",
+    "query": "live,test",
+    "current": {
+     "text": "live",
+     "value": "live",
+     "selected": true
+    },
+    "options": [
+     {
+      "text": "live",
+      "value": "live",
+      "selected": true
+     },
+     {
+      "text": "test",
+      "value": "test",
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "row",
+   "title": "Is it working?",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "panels": []
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "API",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 4,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "\u2715 Down"
+        },
+        "1": {
+         "text": "\u2713 Up"
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "up{job=\"split174\"}",
+     "legendFormat": "API",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Runs in 24 hours",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 1,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "round(sum(increase(split174_runs_total{status=~\"done|failed\",mode=\"$mode\"}[24h])))",
+     "legendFormat": "Runs",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Finished without failing",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 9,
+    "y": 1,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_runs_total{status=\"done\",mode=\"$mode\"}[24h])) / (sum(increase(split174_runs_total{status=~\"done|failed\",mode=\"$mode\"}[24h])) > 0)",
+     "legendFormat": "Success",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Active alerts",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 1,
+    "w": 4,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)",
+     "legendFormat": "Alerts",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bargauge",
+   "title": "Failures by cause",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 1,
+    "w": 6,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "showUnfilled": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "round(sum by (cause) (increase(split174_failures_total{mode=\"$mode\"}[24h])))",
+     "legendFormat": "{{cause}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "row",
+   "title": "Is it fast?",
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "panels": []
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Run time",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 10,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f5f5f5"
+        }
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "solid"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8a8a8a"
+        }
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(split174_run_seconds_bucket{mode=\"$mode\"}[$__range])))",
+     "legendFormat": "Median",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": false,
+     "range": true
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(split174_run_seconds_bucket{mode=\"$mode\"}[$__range])))",
+     "legendFormat": "Slowest 5%",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": false,
+     "range": true
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Waiting in line",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 9,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f5f5f5"
+        }
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "solid"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8a8a8a"
+        }
+       },
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "split174_queue_depth",
+     "legendFormat": "Waiting",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": false,
+     "range": true
+    },
+    {
+     "refId": "B",
+     "expr": "split174_runs_active",
+     "legendFormat": "Running",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": false,
+     "range": true
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "bargauge",
+   "title": "Time per agent call, median",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 15,
+    "y": 9,
+    "w": 9,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "showUnfilled": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.5, sum by (le, agent) (rate(split174_agent_seconds_bucket{mode=\"$mode\"}[$__range])))",
+     "legendFormat": "{{agent}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "row",
+   "title": "What does it cost?",
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "panels": []
+  },
+  {
+   "id": 12,
+   "type": "stat",
+   "title": "Cost per invoice",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 17,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_cost_usd_total{mode=\"$mode\"}[24h])) / (sum(increase(split174_runs_total{status=\"done\",mode=\"$mode\"}[24h])) > 0)",
+     "legendFormat": "Cost",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "stat",
+   "title": "Cost in 24 hours",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 5,
+    "y": 17,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_cost_usd_total{mode=\"$mode\"}[24h]))",
+     "legendFormat": "Cost",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "bargauge",
+   "title": "Tokens per agent",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 17,
+    "w": 9,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "showUnfilled": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "round(sum by (agent) (increase(split174_tokens_total{mode=\"$mode\"}[24h])))",
+     "legendFormat": "{{agent}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "stat",
+   "title": "Input read from cache",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 19,
+    "y": 17,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_tokens_total{kind=\"cache_read\",mode=\"$mode\"}[24h])) / (sum(increase(split174_tokens_total{kind!=\"output\",mode=\"$mode\"}[24h])) > 0)",
+     "legendFormat": "Cached",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "row",
+   "title": "Can I trust the answers?",
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "panels": []
+  },
+  {
+   "id": 17,
+   "type": "stat",
+   "title": "The two checks disagree",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 25,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_disagreements_total{mode=\"$mode\"}[24h])) / (sum(increase(split174_items_total{mode=\"$mode\"}[24h])) > 0)",
+     "legendFormat": "Disagree",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "stat",
+   "title": "Sent to the contractor",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 5,
+    "y": 25,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(split174_items_total{bucket=\"unclear\",mode=\"$mode\"}[24h])) / (sum(increase(split174_items_total{mode=\"$mode\"}[24h])) > 0)",
+     "legendFormat": "Asked",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "stat",
+   "title": "Made-up quotes rejected",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 25,
+    "w": 5,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "round(sum(increase(split174_quotes_rejected_total{mode=\"$mode\"}[24h])))",
+     "legendFormat": "Rejected",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "bargauge",
+   "title": "Where the work went",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 15,
+    "y": 25,
+    "w": 9,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "min": 0,
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "showUnfilled": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "round(sum by (bucket) (increase(split174_items_total{mode=\"$mode\"}[24h])))",
+     "legendFormat": "{{bucket}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "row",
+   "title": "Is anyone waiting?",
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "panels": []
+  },
+  {
+   "id": 22,
+   "type": "stat",
+   "title": "Messages without a reply",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 33,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "split174_inbox_open",
+     "legendFormat": "Open",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "stat",
+   "title": "Oldest one has waited",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 33,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "split174_inbox_oldest_seconds and on () (split174_inbox_open > 0)",
+     "legendFormat": "Waiting",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "stat",
+   "title": "Live views open",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 33,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "noValue": "No data yet",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f5f5f5"
+     },
+     "mappings": []
+    },
+    "overrides": []
+   },
+   "options": {
+    "graphMode": "none",
+    "colorMode": "none",
+    "textMode": "value",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "split174_sse_clients",
+     "legendFormat": "Open",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "instant": true,
+     "range": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+# The Ops page checks the same conditions against the database (backend/app/ops.py).
+# "API down" exists only here, because an app that is down can't report itself.
+# Test runs never raise the live alerts: they carry mode="test".
+groups:
+  - name: split174
+    rules:
+      - alert: API down
+        expr: up{job="split174"} == 0
+        for: 1m
+        labels: { problem: API down }
+        annotations:
+          what: The API hasn't answered for a minute.
+          effect: Nobody can open or start a split.
+          check: Run "make logs". If the api container keeps restarting, the last lines say why.
+
+      - alert: Runs failing
+        expr: |
+          sum by (mode) (increase(split174_failures_total{cause!="bad_input"}[1h]))
+            / sum by (mode) (increase(split174_runs_total{status=~"done|failed"}[1h])) > 0.1
+          and sum by (mode) (increase(split174_runs_total{status=~"done|failed"}[1h])) >= 5
+        labels: { problem: Runs failing }
+        annotations:
+          what: More than 10% of runs failed in the last hour, not counting wrong files.
+          effect: Contractors can't finish their splits.
+          check: Open the failures list on the Ops page. If they share a cause, start there.
+
+      - alert: Queue stuck
+        expr: split174_queue_depth > 0 and split174_runs_active == 0
+        for: 2m
+        labels: { problem: Queue stuck }
+        annotations:
+          what: Cases are waiting and nothing is running.
+          effect: New splits never start.
+          check: Restart the api container. Waiting cases are kept and can be retried.
+
+      - alert: Cost too high
+        expr: |
+          sum by (mode) (increase(split174_cost_usd_total[1h]))
+            / sum by (mode) (increase(split174_runs_total{status="done"}[1h]))
+          > on () group_left () split174_cost_budget_usd
+        labels: { problem: Cost too high }
+        annotations:
+          what: Invoices cost more than the budget on average in the last hour.
+          effect: Users notice nothing, but each split costs too much to run.
+          check: Look at tokens per agent on the dashboard for the one that grew.
+
+      - alert: Bad quotes
+        expr: sum by (mode) (increase(split174_quotes_rejected_total[1h])) > 3
+        labels: { problem: Bad quotes }
+        annotations:
+          what: The AI quoted text that isn't in the source more than 3 times in an hour.
+          effect: Those items became questions, so contractors have more to answer.
+          check: See whether a prompt or a model changed, then run "make eval".

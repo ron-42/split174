@@ -1,0 +1,77 @@
+name: split174
+
+services:
+  web:
+    build: ./frontend
+    # Only this computer can open it. On a server, set WEB_BIND=0.0.0.0 and use live mode,
+    # which needs a password.
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/config, /data]
+    restart: unless-stopped
+
+  api:
+    build: { context: ./backend, target: runtime }
+    env_file: .env
+    volumes: ["data:/data"]
+    read_only: true
+    init: true
+    stop_grace_period: 30s
+    restart: unless-stopped
+    # No "ports": only the other containers can reach it.
+
+  test:
+    build: { context: ./backend, target: test }
+    profiles: [test]
+
+  # Labelling, evals and the demo recording. These write files into the project.
+  tools:
+    build: { context: ./backend, target: test }
+    profiles: [tools]
+    env_file: .env
+    environment: { EXPERIMENTS_DIR: /srv/experiments, PYTHONDONTWRITEBYTECODE: "1" }
+    volumes:
+      - ./backend/evals:/srv/evals
+      - ./backend/app/sample:/srv/app/sample
+      - ./experiments:/srv/experiments
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    restart: unless-stopped
+    # No "ports": Grafana reads it from inside.
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    profiles: [monitoring]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Port 9 discards everything, so alerts go nowhere until you set a Slack webhook.
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-http://localhost:9/off}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/split174.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+volumes:
+  data:
+  prometheus:
+  grafana:

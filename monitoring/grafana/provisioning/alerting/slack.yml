@@ -1,0 +1,38 @@
+# Prometheus decides when something is wrong. Grafana only passes the news on.
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: slack
+    receivers:
+      - uid: slack
+        type: slack
+        settings:
+          url: $ALERT_WEBHOOK_URL
+          title: "Split174: {{ range .Alerts }}{{ .Labels.problem }} {{ end }}"
+          text: "{{ range .Alerts }}{{ .Annotations.summary }}\n{{ end }}"
+policies:
+  - orgId: 1
+    receiver: slack
+    group_by: [problem]
+    group_wait: 10s
+groups:
+  - orgId: 1
+    name: split174
+    folder: Split174
+    interval: 10s
+    rules:
+      - uid: pass-on
+        title: Pass on Prometheus alerts
+        condition: firing
+        for: 0s
+        noDataState: OK
+        data:
+          - refId: firing
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 60, to: 0 }
+            model:
+              refId: firing
+              instant: true
+              expr: 'max by (problem) (ALERTS{alertstate="firing", problem!=""})'
+        annotations:
+          summary: '{{ .Labels.problem }}. Open the Ops page, or run "make logs" if it does not load.'
